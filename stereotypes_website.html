@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stereotypes in Movies & Childhood</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F5F5F0;min-height:100vh;padding:0;color:#111827}
+  .site{max-width:480px;margin:0 auto;padding:1.5rem 1rem 4rem}
+  .header-card{background:#1E3A5F;border-radius:16px;padding:1.75rem;margin-bottom:1.25rem;text-align:center}
+  .header-card h1{font-size:20px;font-weight:600;color:#fff;margin-bottom:6px}
+  .header-card p{font-size:13px;color:#93C5FD;line-height:1.6}
+  .badge{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:8px;margin-bottom:10px}
+  .badge-blue{background:#DBEAFE;color:#1E40AF}
+  .badge-green{background:#D1FAE5;color:#065F46}
+  .badge-amber{background:#FEF3C7;color:#92400E}
+  .nav{display:flex;gap:6px;margin-bottom:1.25rem;background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:6px}
+  .nav-btn{flex:1;padding:9px 6px;border:none;border-radius:10px;background:transparent;font-size:13px;font-weight:500;color:#6B7280;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:5px}
+  .nav-btn i{font-size:15px}
+  .nav-btn.active{background:#EFF6FF;color:#1D4ED8}
+  .section{display:none}
+  .section.visible{display:block}
+  .card{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:1.25rem;margin-bottom:1rem}
+  h2{font-size:18px;font-weight:600;color:#111827;margin-bottom:6px}
+  h3{font-size:15px;font-weight:600;color:#111827;margin-bottom:0.75rem}
+  p{font-size:14px;color:#6B7280;line-height:1.6;margin-bottom:0}
+  .prog-wrap{background:#E5E7EB;border-radius:4px;height:5px;margin-bottom:1rem;overflow:hidden}
+  .prog-bar{background:#2563EB;border-radius:4px;height:5px;transition:width 0.4s}
+  .q-card{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:1.25rem;margin-bottom:1rem}
+  .q-label{font-size:11px;font-weight:600;color:#9CA3AF;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
+  .q-text{font-size:15px;font-weight:600;color:#111827;margin-bottom:1rem;line-height:1.5}
+  .guess-row{display:flex;gap:8px;align-items:center;margin-bottom:0.75rem}
+  .guess-row input{width:100px;padding:10px 12px;font-size:16px;font-weight:600;border:1.5px solid #E5E7EB;border-radius:10px;outline:none;color:#111827;background:#fff;font-family:inherit}
+  .guess-row input:focus{border-color:#2563EB}
+  .guess-row .unit{font-size:13px;color:#6B7280}
+  .btn{padding:9px 18px;border-radius:10px;font-size:13px;font-weight:500;border:1px solid #E5E7EB;background:#fff;color:#374151;cursor:pointer;font-family:inherit;transition:all 0.15s}
+  .btn:hover{background:#F9FAFB}
+  .btn-primary{background:#2563EB;color:#fff;border-color:transparent}
+  .btn-primary:hover{background:#1D4ED8}
+  .btn-sm{padding:7px 14px;font-size:12px}
+  .reveal-box{display:none;margin-top:1rem;padding:1rem;border-radius:12px}
+  .reveal-box.correct{background:#F0FDF4;border:1px solid #86EFAC}
+  .reveal-box.close{background:#FFFBEB;border:1px solid #FCD34D}
+  .reveal-box.wrong{background:#FFF7ED;border:1px solid #FDBA74}
+  .reveal-num{font-size:28px;font-weight:700;margin-bottom:4px}
+  .reveal-box.correct .reveal-num{color:#15803D}
+  .reveal-box.close .reveal-num{color:#B45309}
+  .reveal-box.wrong .reveal-num{color:#C2410C}
+  .reveal-text{font-size:13px;color:#374151;line-height:1.6;margin-bottom:4px}
+  .reveal-source{font-size:11px;color:#9CA3AF;font-style:italic}
+  .g-footer{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+  .g-counter{font-size:12px;color:#9CA3AF}
+  .vote-q{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:1.25rem;margin-bottom:1rem}
+  .vote-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:0.75rem}
+  .vote-btn{padding:11px 8px;border-radius:10px;font-size:13px;font-weight:500;border:1px solid #E5E7EB;background:#fff;color:#374151;cursor:pointer;font-family:inherit;transition:all 0.15s;text-align:center}
+  .vote-btn:hover{background:#F9FAFB}
+  .vote-btn.yes.picked{background:#F0FDF4;color:#166534;border-color:#86EFAC}
+  .vote-btn.no.picked{background:#FEF2F2;color:#991B1B;border-color:#FCA5A5}
+  .vote-btn.opt.picked{background:#EFF6FF;color:#1E40AF;border-color:#93C5FD}
+  .result-bars{display:none;margin-top:0.75rem}
+  .bar-row{margin-bottom:8px}
+  .bar-lbl{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}
+  .bar-lbl span:first-child{color:#374151;font-weight:500}
+  .bar-lbl span:last-child{color:#6B7280}
+  .bar-track{background:#F3F4F6;border-radius:4px;height:8px;overflow:hidden}
+  .bar-fill{height:8px;border-radius:4px;transition:width 0.6s}
+  .fill-yes{background:#22C55E}
+  .fill-no{background:#EF4444}
+  .fill-opt{background:#3B82F6}
+  .steps-row{display:flex;align-items:center;gap:4px;margin-bottom:1rem}
+  .step-dot{width:9px;height:9px;border-radius:50%;background:#E5E7EB;flex-shrink:0;transition:background 0.2s}
+  .step-dot.done{background:#2563EB}
+  .step-dot.active{background:#2563EB;box-shadow:0 0 0 3px #DBEAFE}
+  .step-line{flex:1;height:1.5px;background:#E5E7EB}
+  .quiz-opt{width:100%;text-align:left;padding:11px 14px;margin-bottom:7px;border-radius:10px;border:1px solid #E5E7EB;background:#fff;color:#374151;font-size:13px;cursor:pointer;font-family:inherit;transition:all 0.15s;line-height:1.4}
+  .quiz-opt:hover{background:#F9FAFB;border-color:#D1D5DB}
+  .quiz-opt.selected{background:#EFF6FF;color:#1E40AF;border-color:#93C5FD}
+  .nav-row{display:flex;gap:8px;margin-top:1rem;align-items:center}
+  .result-card{background:#fff;border:2px solid #2563EB;border-radius:16px;padding:1.75rem;text-align:center;margin-top:1rem}
+  .result-icon{font-size:36px;color:#2563EB;margin-bottom:0.75rem}
+  .result-title{font-size:20px;font-weight:700;color:#111827;margin-bottom:8px}
+  .result-desc{font-size:14px;color:#6B7280;line-height:1.7;margin-bottom:1rem}
+  .result-traits{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:1.25rem}
+  .trait{font-size:12px;padding:4px 12px;border-radius:8px;background:#EFF6FF;color:#1E40AF;font-weight:500}
+  .done-banner{background:#F0FDF4;border:1px solid #86EFAC;border-radius:12px;padding:1rem;text-align:center;margin-top:1rem}
+  .done-banner p{color:#166534;font-size:13px;font-weight:500;margin:0}
+  @media(max-width:420px){.site{padding:1rem 0.75rem 4rem}}
+</style>
+</head>
+<body>
+<div class="site">
+
+  <div class="header-card">
+    <div class="badge badge-blue">Theodor-Fliedner-Gymnasium · English Project</div>
+    <h1>Stereotypes in Movies & Childhood</h1>
+    <p>Three interactive sections — takes about 5 minutes total. Scan, tap, and see how much you know.</p>
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn active" onclick="showSection('s1')"><i class="ti ti-chart-bar"></i> Guess</button>
+    <button class="nav-btn" onclick="showSection('s2')"><i class="ti ti-thumb-up"></i> Vote</button>
+    <button class="nav-btn" onclick="showSection('s3')"><i class="ti ti-user"></i> Quiz</button>
+  </div>
+
+  <!-- ── SECTION 1: GUESS ── -->
+  <div id="s1" class="section visible">
+    <div class="card">
+      <div class="badge badge-blue">Section 01 · 7 questions</div>
+      <h2>Guess the stat</h2>
+      <p>Type your best guess, then reveal the real number. How close are you?</p>
+    </div>
+    <div class="prog-wrap"><div class="prog-bar" id="g-prog" style="width:14%"></div></div>
+    <div id="guess-container"></div>
+    <div class="g-footer">
+      <span class="g-counter" id="g-counter">Question 1 of 7</span>
+      <button class="btn btn-primary btn-sm" id="g-next-btn" onclick="nextGuess()" style="display:none">Next →</button>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: VOTE ── -->
+  <div id="s2" class="section">
+    <div class="card">
+      <div class="badge badge-green">Section 02 · 6 questions</div>
+      <h2>Quick vote</h2>
+      <p>Answer honestly. Results appear instantly — see what the class thinks.</p>
+    </div>
+    <div id="vote-container"></div>
+    <div class="done-banner" id="vote-done" style="display:none"><p>All done! Head to Section 03 for your personal result.</p></div>
+  </div>
+
+  <!-- ── SECTION 3: QUIZ ── -->
+  <div id="s3" class="section">
+    <div class="card">
+      <div class="badge badge-amber">Section 03 · 7 questions</div>
+      <h2>What type are you?</h2>
+      <p>Answer 7 questions about your childhood. You'll get a personalised result at the end.</p>
+    </div>
+    <div class="steps-row" id="quiz-steps"></div>
+    <div id="quiz-container"></div>
+    <div id="quiz-result" style="display:none"></div>
+  </div>
+
+</div>
+
+<script>
+const guessQs=[
+  {q:"What percentage of characters in classic children's TV shows are male?",unit:"%",answer:74,hint:"Almost three quarters — far more than half. Male characters dominate as the 'doers' while female characters are mostly passive.",source:"GLAAD, Where We Are on TV Report (2019)"},
+  {q:"At what age do children already sort jobs into 'boy jobs' and 'girl jobs'?",unit:"years old",answer:6,hint:"Six years old — before they even finish primary school. This is the direct result of constant subtle messages in everyday life.",source:"British Psychological Society / Lin Bian et al. (2017), Science"},
+  {q:"How many billion dollars is the global gender-targeted toy market worth?",unit:"billion $",answer:2.3,hint:"$2.3 billion — a billion-dollar network that sells children a whole identity alongside a bit of plastic.",source:"Statista, Global Toy Market Report (2023)"},
+  {q:"In high-income countries, what percentage of suicides are men?",unit:"%",answer:75,hint:"Around 75%. In high-income countries the ratio is 3.2 men for every 1 woman. Experts link this directly to emotional suppression from childhood.",source:"WHO, Suicide Worldwide in 2021 / IASP (2025)"},
+  {q:"In family films, how many male characters are there for every 1 female character?",unit:":1 ratio",answer:3,hint:"Three to one. Even when female characters do appear, they are far more likely to be shown in domestic settings rather than out on an adventure.",source:"Geena Davis Institute on Gender in Media (2019)"},
+  {q:"What percentage of preschool TV episodes were found to reinforce gender stereotypes?",unit:"%",answer:33,hint:"Over a third of episodes in shows specifically designed for young children still perpetuated stereotypes — boys who fight, girls who focus on appearance.",source:"Hopster / Children's Media Foundation Report (2019)"},
+  {q:"By how many percentage points are young men who follow 'traditional masculinity' influencers online more likely to feel worthless?",unit:"% more",answer:4,hint:"4 percentage points more (27% vs 23%). They are also less likely to prioritise looking after their mental health.",source:"Movember Institute Survey (2025) / APA Monitor"}
+];
+
+const voteQs=[
+  {q:"Do you think gender stereotypes are just as bad today as they were 30 years ago?",type:"yn",labels:["Yes, still just as bad","No, things have improved"],sim:[62,38]},
+  {q:"As a child, were you ever pushed into something because of your gender?",type:"yn",labels:["Yes, definitely","No, not really"],sim:[55,45]},
+  {q:"Do you think modern Disney movies have genuinely changed things for kids today?",type:"yn",labels:["Yes, real progress","Not really / too slow"],sim:[48,52]},
+  {q:"Which do you think affects children most?",type:"multi",opts:["Toys & marketing","Movies & TV","What parents say","Social pressure from peers"],sim:[22,28,34,16]},
+  {q:"Did you grow up aware of gender stereotypes, or did you only realise later?",type:"yn",labels:["I was aware as a kid","I only realised later"],sim:[35,65]},
+  {q:"Who do you think is more affected by gender stereotypes in childhood?",type:"multi",opts:["Boys more","Girls more","Both equally","Depends on the family"],sim:[18,24,42,16]}
+];
+
+const quizQs=[
+  {q:"What kind of toys did you mostly play with as a kid?",opts:["Action figures, cars, or sports gear","Dolls, playsets, or creative kits","A mix of both — no real pattern","I wasn't really into toys"]},
+  {q:"Were you ever told to 'toughen up' or 'act more like a girl/boy'?",opts:["Yes, often","Yes, occasionally","Rarely","Never — my family didn't do that"]},
+  {q:"Which Disney character did you identify with most as a child?",opts:["A strong action hero (Simba, Hercules, Aladdin)","A rule-breaking princess (Moana, Merida, Elsa)","A loyal sidekick or funny friend","I didn't really watch Disney"]},
+  {q:"Did your parents treat you differently from siblings of another gender?",opts:["Yes, very differently","Somewhat — subtle things","Not really","Only child / same-gender siblings"]},
+  {q:"Were you ever told an interest you had 'wasn't for you' because of your gender?",opts:["Yes — and I dropped it","Yes — but I kept going anyway","Not directly, but I felt the pressure","No, never"]},
+  {q:"How did the boys around you handle emotions when you were growing up?",opts:["They mostly hid them — 'man up' was common","It was mixed — some open, some not","Emotions were openly expressed","I mainly grew up around girls"]},
+  {q:"Looking back now, how much do you think stereotypes shaped your childhood?",opts:["A lot — I can see it clearly now","Somewhat — in subtle ways I didn't notice","Not much at all","I'm honestly not sure"]}
+];
+
+const results=[
+  {id:"freethinker",icon:"ti-plant-2",title:"The Freethinker",desc:"You grew up in an environment with relatively few gender restrictions. Stereotypes existed around you, but didn't heavily define your personal choices or sense of identity. You were lucky — not everyone had that freedom.",traits:["Open upbringing","Self-directed","Low stereotype pressure"]},
+  {id:"classic",icon:"ti-building-arch",title:"The Classic",desc:"Your childhood followed fairly traditional gender roles. Looking back now, you can see how those expectations shaped what you played with, what you watched, and what you felt comfortable expressing. Recognising it is the first step.",traits:["Traditional upbringing","Clear role models","Conditioned early"]},
+  {id:"rebel",icon:"ti-flame",title:"The Rebel",desc:"You broke the rules — whether consciously or not. You had interests or expressed emotions outside your 'expected' gender role, even when there was pressure not to. That takes more courage than most people realise.",traits:["Challenged norms","Resilient","Self-aware"]},
+  {id:"unaware",icon:"ti-eye",title:"The Unaware",desc:"Stereotypes were definitely there in your childhood, but they were subtle enough that you didn't notice them at the time. Watching this video probably made a few things click — and that awareness is exactly what this project is about.",traits:["Subtle conditioning","Newly aware","Reflective"]}
+];
+
+let gIdx=0,gRevealed=false;
+let voteCounts={};
+let voteAnswered={};
+let qIdx=0,qAnswers=[],pickedOpt=null;
+
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('visible'));
+  document.getElementById(id).classList.add('visible');
+  document.querySelectorAll('.nav-btn').forEach((b,i)=>{
+    b.classList.toggle('active',['s1','s2','s3'][i]===id);
+  });
+}
+
+function renderGuess(){
+  const q=guessQs[gIdx];
+  const pct=Math.round(((gIdx+1)/guessQs.length)*100);
+  document.getElementById('g-prog').style.width=pct+'%';
+  document.getElementById('g-counter').textContent='Question '+(gIdx+1)+' of '+guessQs.length;
+  document.getElementById('g-next-btn').style.display='none';
+  gRevealed=false;
+  document.getElementById('guess-container').innerHTML=`
+    <div class="q-card">
+      <div class="q-label">Guess the number</div>
+      <div class="q-text">${q.q}</div>
+      <div class="guess-row">
+        <input type="number" id="g-input" placeholder="?" min="0" max="9999" step="0.1">
+        <span class="unit">${q.unit}</span>
+      </div>
+      <button class="btn btn-primary" onclick="revealGuess()"><i class="ti ti-eye" style="font-size:14px;vertical-align:-2px;margin-right:4px"></i>Reveal answer</button>
+      <div class="reveal-box" id="g-reveal">
+        <div class="reveal-num" id="g-num"></div>
+        <div class="reveal-text" id="g-hint"></div>
+        <div class="reveal-source" id="g-src"></div>
+      </div>
+    </div>`;
+  document.getElementById('g-input').addEventListener('keydown',function(e){if(e.key==='Enter')revealGuess();});
+}
+
+function revealGuess(){
+  if(gRevealed)return;
+  gRevealed=true;
+  const q=guessQs[gIdx];
+  const val=parseFloat(document.getElementById('g-input').value)||0;
+  const diff=Math.abs(val-q.answer);
+  const pct=q.answer!==0?diff/q.answer:diff;
+  let cls,label;
+  if(pct<0.1){cls='correct';label='Spot on!';}
+  else if(pct<0.3){cls='close';label='Pretty close!';}
+  else{cls='wrong';label='Not quite —';}
+  const box=document.getElementById('g-reveal');
+  box.style.display='block';
+  box.className='reveal-box '+cls;
+  document.getElementById('g-num').textContent=q.answer+' '+q.unit;
+  document.getElementById('g-hint').textContent=label+' '+q.hint;
+  document.getElementById('g-src').textContent='Source: '+q.source;
+  const nb=document.getElementById('g-next-btn');
+  nb.style.display='block';
+  nb.textContent=gIdx<guessQs.length-1?'Next question →':'Done — go to Section 02 →';
+}
+
+function nextGuess(){
+  if(gIdx<guessQs.length-1){gIdx++;renderGuess();}
+  else showSection('s2');
+}
+
+function renderVotes(){
+  const c=document.getElementById('vote-container');
+  c.innerHTML='';
+  voteQs.forEach((q,i)=>{
+    if(!voteCounts[i]){
+      voteCounts[i]=q.sim.slice();
+    }
+    const div=document.createElement('div');
+    div.className='vote-q';
+    div.innerHTML='<div class="q-label">Question '+(i+1)+'</div><div class="q-text">'+q.q+'</div>';
+    const grid=document.createElement('div');
+    grid.className='vote-grid';
+    if(q.type==='yn'){
+      q.labels.forEach((lbl,j)=>{
+        const b=document.createElement('button');
+        b.className='vote-btn '+(j===0?'yes':'no');
+        b.textContent=lbl;
+        if(voteAnswered[i]===j)b.classList.add('picked');
+        b.onclick=function(){castVote(i,j,this,q);};
+        grid.appendChild(b);
+      });
+    } else {
+      q.opts.forEach((o,j)=>{
+        const b=document.createElement('button');
+        b.className='vote-btn opt';
+        b.textContent=o;
+        if(voteAnswered[i]===j)b.classList.add('picked');
+        b.onclick=function(){castVote(i,j,this,q);};
+        grid.appendChild(b);
+      });
+    }
+    div.appendChild(grid);
+    const bars=document.createElement('div');
+    bars.className='result-bars';
+    bars.id='bars-'+i;
+    if(voteAnswered[i]!==undefined){
+      bars.style.display='block';
+      bars.innerHTML=buildBars(q,voteCounts[i]);
+    }
+    div.appendChild(bars);
+    c.appendChild(div);
+  });
+}
+
+function castVote(qi,choice,btn,q){
+  if(voteAnswered[qi]!==undefined)return;
+  voteAnswered[qi]=choice;
+  voteCounts[qi][choice]++;
+  btn.closest('.vote-q').querySelectorAll('.vote-btn').forEach(b=>b.classList.remove('picked'));
+  btn.classList.add('picked');
+  const bars=document.getElementById('bars-'+qi);
+  bars.style.display='block';
+  bars.innerHTML=buildBars(q,voteCounts[qi]);
+  const allDone=Object.keys(voteAnswered).length===voteQs.length;
+  if(allDone)document.getElementById('vote-done').style.display='block';
+}
+
+function buildBars(q,counts){
+  const total=counts.reduce((a,b)=>a+b,0);
+  const labels=q.type==='yn'?q.labels:q.opts;
+  const fills=['fill-yes','fill-no','fill-opt','fill-opt'];
+  return labels.map((lbl,j)=>{
+    const pct=total>0?Math.round((counts[j]/total)*100):0;
+    return '<div class="bar-row"><div class="bar-lbl"><span>'+lbl+'</span><span>'+pct+'%</span></div><div class="bar-track"><div class="bar-fill '+fills[j]+'" style="width:'+pct+'%"></div></div></div>';
+  }).join('');
+}
+
+function renderQuizSteps(){
+  const s=document.getElementById('quiz-steps');
+  s.innerHTML=quizQs.map((_,i)=>{
+    const cls='step-dot'+(i<qIdx?' done':i===qIdx?' active':'');
+    return (i>0?'<div class="step-line"></div>':'')+'<div class="'+cls+'" id="sd-'+i+'"></div>';
+  }).join('');
+}
+
+function renderQuiz(){
+  document.getElementById('quiz-result').style.display='none';
+  renderQuizSteps();
+  const q=quizQs[qIdx];
+  document.getElementById('quiz-container').innerHTML=`
+    <div class="q-card">
+      <div class="q-label">Question ${qIdx+1} of ${quizQs.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div id="opts-wrap">${q.opts.map((o,i)=>'<button class="quiz-opt'+(qAnswers[qIdx]===i?' selected':'')+'" onclick="pickQuiz('+i+',this)">'+o+'</button>').join('')}</div>
+      <div class="nav-row" id="q-nav" style="${qAnswers[qIdx]!==undefined?'':'display:none'}">
+        ${qIdx>0?'<button class="btn btn-sm" onclick="prevQuiz()">← Back</button>':''}
+        <button class="btn btn-primary btn-sm" onclick="nextQuiz()" style="margin-left:auto">${qIdx===quizQs.length-1?'See my result →':'Next →'}</button>
+      </div>
+    </div>`;
+  pickedOpt=qAnswers[qIdx]!==undefined?qAnswers[qIdx]:null;
+}
+
+function pickQuiz(i,btn){
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  pickedOpt=i;
+  document.getElementById('q-nav').style.display='flex';
+}
+
+function nextQuiz(){
+  if(pickedOpt===null)return;
+  qAnswers[qIdx]=pickedOpt;
+  if(qIdx<quizQs.length-1){qIdx++;pickedOpt=null;renderQuiz();}
+  else showResult();
+}
+
+function prevQuiz(){
+  if(qIdx>0){qIdx--;renderQuiz();}
+}
+
+function showResult(){
+  document.getElementById('quiz-container').innerHTML='';
+  const a=qAnswers;
+  let r;
+  if((a[1]===3)&&(a[4]===3)&&(a[6]===2))r=results[0];
+  else if((a[1]===0||a[4]===0)&&(a[6]===0))r=results[1];
+  else if(a[4]===1||a[1]===2)r=results[2];
+  else r=results[3];
+  const rc=document.getElementById('quiz-result');
+  rc.style.display='block';
+  rc.innerHTML=`<div class="result-card">
+    <div class="result-icon"><i class="ti ${r.icon}"></i></div>
+    <div class="result-title">${r.title}</div>
+    <div class="result-desc">${r.desc}</div>
+    <div class="result-traits">${r.traits.map(t=>'<span class="trait">'+t+'</span>').join('')}</div>
+    <button class="btn btn-sm" onclick="resetQuiz()">Try again</button>
+  </div>`;
+  for(let i=0;i<quizQs.length;i++){const d=document.getElementById('sd-'+i);if(d)d.className='step-dot done';}
+}
+
+function resetQuiz(){qIdx=0;qAnswers=[];pickedOpt=null;renderQuizSteps();renderQuiz();document.getElementById('quiz-result').style.display='none';}
+
+renderGuess();
+renderVotes();
+renderQuizSteps();
+renderQuiz();
+</script>
+</body>
+</html>
